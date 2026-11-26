@@ -232,7 +232,7 @@ static void mqttEventHandler(void *handler_args, esp_event_base_t base, int32_t 
     }
 }
 
-esp_err_t mqttStart(char* name, topic_subscriber_t topicSubscriberArg, message_handler_t messageHandlerArg, any_message_handler_t anyMessageHandlerArg) {
+esp_err_t mqttStart(const char* name, topic_subscriber_t topicSubscriberArg, message_handler_t messageHandlerArg, any_message_handler_t anyMessageHandlerArg) {
     size_t maxNameLen = sizeof(deviceName) - 1;
     if(strlen(name) > maxNameLen) {
         ESP_LOGE(TAG, "Name length %d exceeds maximum %d", strlen(name), maxNameLen);
